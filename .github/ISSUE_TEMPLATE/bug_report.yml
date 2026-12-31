@@ -1,0 +1,60 @@
+name: 问题反馈
+description: 报告 Helios 的可复现问题（不要上传个人曲库、配置目录或版权歌词）
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交前请先用 `--portable` 在独立配置中复现，并移除截图/日志里的用户名、目录、歌单和版权歌词。安全漏洞请不要走公开 Issue。
+  - type: input
+    id: version
+    attributes:
+      label: Helios 版本
+      description: 关于页版本或发布文件名
+      placeholder: "1.0.4"
+    validations:
+      required: true
+  - type: input
+    id: sha
+    attributes:
+      label: EXE SHA-256（可选）
+      description: 见发布包 SHA256SUMS.txt，用于确认二进制一致
+  - type: textarea
+    id: environment
+    attributes:
+      label: 系统环境
+      description: Windows 版本、WebView2 Runtime 版本、常规还是 --portable、显示缩放
+      placeholder: "Windows 11 x64 / WebView2 x.y / --portable / 150%"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 使用合成 WAV 或说明文件格式/标签结构
+        2. 打开…
+        3. 点击…
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为 / 实际行为
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 截图或日志（已脱敏）
+      description: 可拖入图片。请勿附个人配置、完整歌单、真实路径或版权内容。
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我已移除个人路径、真实曲库列表、配置目录、版权歌词和未经授权的音频。
+          required: true
+        - label: 这不是需要私下报告的安全漏洞。
+          required: true

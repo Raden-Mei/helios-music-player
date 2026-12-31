@@ -1,0 +1,49 @@
+mono {
+  corr: 1,
+  width: 0,
+  balance: 5.438959873813284e-16,
+  side: 0,
+  dB: -9.03089995259683,
+  negative: 0
+}
+anti {
+  corr: -1,
+  width: 8.603189508396153e-9,
+  balance: -5.438959873813284e-16,
+  side: 1,
+  dB: -9.03089995259683,
+  negative: 9
+}
+right {
+  corr: null,
+  width: 0,
+  balance: 0.9999999999999989,
+  side: 0.5000000000000006,
+  dB: -12.041199909236642,
+  negative: 0
+}
+left {
+  corr: null,
+  width: 0,
+  balance: -0.9999999999999989,
+  side: 0.49999999999999944,
+  dB: -12.041199909236642,
+  negative: 0
+}
+offset {
+  corr: 1,
+  width: 0,
+  balance: 0.3333333333333339,
+  side: 0.10000000000000031,
+  dB: -11.072099779156074,
+  negative: 0
+}
+quadrature {
+  corr: -5.150040860011432e-15,
+  width: 0.9999999999999939,
+  balance: 1.6316879621439826e-15,
+  side: 0.5000000000000026,
+  dB: -9.03089995259681,
+  negative: 0
+}
+PASS 6 bands x 6 stereo cases

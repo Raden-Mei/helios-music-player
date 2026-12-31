@@ -1,0 +1,49 @@
+scale 0.666666666666667 screen {X=0,Y=0,Width=3840,Height=2088}
+log:tour QA start
+log:fixtures 3 queue 3
+log:PASS first-run guide opens on welcome :: 你好，欢迎使用 Helios
+log:PASS manual replay does not claim the first-run showing :: null
+log:PASS welcome has brand block and 10-step progress
+log:PASS welcome uses full translucent veil, no spotlight
+log:PASS primary action receives focus
+log:shot tour-00-welcome 
+log:PASS confirm opens guide step 1 :: 监测卡片，点开细看
+log:PASS step 1 keeps the tilted card in normal context before expansion :: 监测卡片，点开细看
+log:PASS spotlight surrounds the chosen card :: right
+log:shot tour-01-card 
+log:PASS guide advances to expanded readout step :: 现在，读数更清楚了
+log:PASS step 2 shows the live expanded panel before the picker opens :: spectrum
+log:shot tour-02-expanded 
+log:PASS confirm opens real monitor selector menu :: 九种监测项目，自由互换
+log:PASS primary names an absent monitor project to try :: 选择「分频声像」
+log:shot tour-03-picker 
+log:PASS guide really swaps a new monitor project into the expanded window :: stereo
+log:PASS demo project occupies original window slot
+log:PASS result step names and highlights the new project :: 「分频声像」已经就位
+log:shot tour-04-selected 
+log:PASS confirm collapses demo and explains import entry :: 从这里开始听歌
+log:shot tour-05-import 
+log:PASS confirm opens real library with scanned fixtures :: 我的曲库：本地音乐的家
+log:PASS library rows are present during guide
+log:shot tour-06-library 
+log:PASS confirm closes library and opens live queue drawer :: 播放队列：接下来听什么
+log:PASS queue rows visible during guide
+log:shot tour-07-queue 
+log:PASS confirm switches to real playlists tab :: 我的歌单与喜欢
+log:shot tour-08-playlists 
+log:PASS final step highlights views with finish action :: 三种视图，一套安静的界面
+log:PASS final step returns to monitor home
+log:shot tour-09-finish 
+log:PASS finish hides guide, writes onboarding flag and removes recovery snapshot
+log:PASS finish restores original layout/deck/view
+log:PASS finish leaves no library or collection overlay behind
+log:shot tour-10-done 
+log:PASS settings offers replay entry
+log:PASS replay opens the guide again :: 你好，欢迎使用 Helios
+log:PASS replay can expand a card :: spectrum
+log:PASS Esc during a demo card collapses and restores layout :: {"active":false,"layerHidden":true,"panel":null,"layout":["spectrum","heat","phase","wave","loudness","bands"],"deck":"spectrum","snap":null}
+log:PASS automatic start opens the fresh profile once :: 你好，欢迎使用 Helios
+log:PASS automatic showing persists the seen flag before dismissal :: done
+log:PASS automatic start stays closed after the first showing :: {"secondAuto":false,"active":false}
+log:SUMMARY PASS=33 FAIL=0 ERROR=0
+log:PASS animated close acknowledged

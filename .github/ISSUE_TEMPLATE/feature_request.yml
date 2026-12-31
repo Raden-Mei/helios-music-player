@@ -1,0 +1,43 @@
+name: 功能建议
+description: 提出与 Helios 克制、离线、本地优先方向一致的建议
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决的使用问题
+      description: 先描述场景与痛点，而不是直接指定实现。
+      placeholder: 例如：管理一张 30 首的概念专辑时…
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议的体验
+      description: 说明入口、键盘操作、空态/加载/错误态、是否沿用现有动效语言。
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 主要涉及
+      options:
+        - 曲库 / 搜索 / 多选
+        - 队列 / 歌单 / 恢复
+        - 封面 / 标签 / 歌词
+        - 三视图 / 动效 / 无障碍
+        - 声学仪表 / 声像
+        - 构建 / 文档 / 打包
+        - 其他
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: 方向检查
+      options:
+        - label: 该建议不需要商业账号、遥测或平台加密容器解密。
+          required: false
+        - label: 我理解个人项目会优先保证既有审美与稳定性，功能可能被分阶段或暂缓。
+          required: true

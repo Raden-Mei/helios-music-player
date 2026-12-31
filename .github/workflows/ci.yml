@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build release executable
+        shell: powershell
+        run: .\src\build.ps1
+
+      - name: Unit tests
+        shell: powershell
+        run: |
+          node .\src\test.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node .\src\acoustics.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package smoke check
+        shell: powershell
+        run: |
+          .\scripts\package-release.ps1 -Version 0.0.0-ci -SkipBuild
+          if (!(Test-Path .\artifacts\Helios-0.0.0-ci-win-x64.zip)) { throw "Missing release archive" }
+          if (!(Test-Path .\artifacts\Helios-0.0.0-ci-source.zip)) { throw "Missing source archive" }
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Helios-windows-x64
+          path: src/build/Helios.exe
+          if-no-files-found: error

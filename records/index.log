@@ -1,0 +1,8 @@
+PASS unchanged scan returns summary
+PASS insertion preserves old id
+PASS added uppercase sidecar
+PASS lrc takes priority
+PASS sidecar content read fresh
+PASS modified metadata invalidated
+PASS removed track cannot resolve to another file
+PASS protected entries remain blocked

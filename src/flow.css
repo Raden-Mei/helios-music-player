@@ -1,0 +1,109 @@
+/* 5.0    Parallel planes / listening & reading */
+:root{--pageBg:#e4e5e6;--ease:cubic-bezier(.18,.8,.23,1)}
+body.night{--pageBg:#18191a}
+#stage{cursor:default;pointer-events:none;transition:none}
+nav#views{--tab:clamp(85px,8vw,133px);left:50%}
+nav#views button{letter-spacing:.065em}
+#dashboard{--glassW:26.55vw;--gap:clamp(9px,1.54vh,32px);
+ --height:calc(((100vh - var(--barH) - var(--footerH) - 5.5vh)*.897 - 2*var(--gap))/3)}
+#dashboard article:not(.zoom){
+ --twist:28deg;
+ --rot:calc(-1 * var(--side) * (var(--twist) - 3deg*var(--lift) + 18deg*var(--tuck)));
+ --offset:calc(var(--row) * (var(--height) + var(--gap)));
+ left:calc(50% + var(--side) * 35.1vw - var(--glassW) * .5);
+ top:calc((100vh + var(--barH) - var(--footerH) - var(--height)) * .5);
+ transform:translate3d(calc(var(--side)*(-.38vw*var(--lift) + 14vw*var(--tuck))),0,0)
+  perspective(calc(var(--glassW)*2.29)) rotateY(var(--rot))
+  translateY(var(--offset)) scale(calc(1 + .012*var(--lift) - .04*var(--tuck)));
+ border:1px solid var(--glassBorder);border-radius:1px;
+ box-shadow:0 16px 34px #12162012,0 3px 6px #1216200d,0 0 0 1px #2325271a;
+ transition:--lift .34s var(--ease),--tuck .57s var(--ease),opacity .34s,filter .36s,box-shadow .34s,background-color .27s,border-color .27s;
+}
+body.night #dashboard article:not(.zoom){box-shadow:var(--shadow)}
+body:not(.expanded) #dashboard article:not(.zoom).over{box-shadow:var(--shadowHover)}
+#dashboard article:not(.zoom) h2{font-size:clamp(13px,1vw,19px);letter-spacing:.02em}
+#dashboard article:not(.zoom) .heading .mini{font-size:clamp(11px,.85vw,16px)}
+#dashboard article:not(.zoom) .heading .config{width:24px}
+#dashboard article:not(.zoom) .heading .expand{width:26px}
+#dashboard article:not(.zoom) #meterBody{padding-inline:var(--pad)}
+#dashboard article:not(.zoom) .measure b{font-size:clamp(13px,1.15vw,22px)}
+#dashboard article:not(.zoom) .measure small{font-size:clamp(10px,.81vw,15px)}
+#dashboard article:not(.zoom) .phaseValues{min-width:46%}
+#dashboard article:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+#dashboard article:not(.zoom).over:after{background:var(--accent)}
+#shade{background:#e7e8ea96}
+.night #shade{background:#111214aa}
+#lyrics,body.folded #lyrics{
+ position:absolute;display:block;left:50%;top:var(--barH);height:auto;bottom:var(--footerH);
+ width:46vw;max-width:none;z-index:4;visibility:visible;pointer-events:auto;
+ transform:translateX(-50%);isolation:isolate;overflow:hidden;touch-action:none;user-select:none;
+ mask-image:linear-gradient(transparent,#000 15.5%,#000 84.5%,transparent);
+ opacity:1;transition:opacity .3s,filter .32s;outline:none;
+ font-family:var(--display);font-size:var(--size);color:var(--ink);
+}
+body.folded #lyrics{width:76vw}
+body.expanded #lyrics,#lyrics.off,body.folded #lyrics.off{pointer-events:none;opacity:0;filter:blur(6px)}
+#lyricStage{position:absolute;inset:0;cursor:grab}
+.lyricLine{position:absolute;top:50%;left:50%;width:max-content;max-width:98%;
+ text-align:center;letter-spacing:.04em;line-height:1.33;font-weight:700;
+ opacity:var(--opacity);filter:blur(var(--soft));cursor:pointer;
+ overflow-wrap:anywhere;text-wrap:balance;color:var(--ink);
+}
+.lyricLine>span{display:block;white-space:pre-line;transition:scale .28s var(--ease)}
+.lyricLine>span:first-child{line-height:1.3;text-wrap:balance}
+.lyricLine>span+span{font-size:.56em;font-weight:500;opacity:.76;line-height:1.34;letter-spacing:.012em;margin-top:.34em;max-width:100%;text-wrap:balance;overflow-wrap:anywhere}
+.lyricLine>span+span:empty{display:none}
+.lyricLine.is-active>span+span{opacity:.9;font-weight:550;color:var(--inkSoft)}
+.lyricLine:hover{opacity:.9;filter:none}
+.lyricLine:hover>span{scale:1.025}
+.lyricLine:active>span{scale:.968}
+#lyrics.browsing .is-active{filter:none;opacity:1;color:var(--accent)}
+#lyrics.panning #lyricStage,#lyrics.panning .lyricLine{cursor:grabbing}
+#lyrics.panning .lyricLine{pointer-events:none}
+#lyrics:focus-visible .is-active{ text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px;text-decoration-color:var(--accent)}
+button:not(:disabled){transition:background-color .19s,color .18s,scale .21s var(--ease),box-shadow .17s}
+button:not(:disabled):active{scale:.936}
+#dialog[inert]{pointer-events:none}
+#dialog .group button.selected{animation:selectOn .24s var(--ease)}
+#dialog:has(.group){scrollbar-width:thin}
+#drop{transition:opacity .25s,backdrop-filter .32s}
+input[type=range]{transition:scale .19s var(--ease)}
+input[type=range]:active{scale:1 1.25}
+#volumeIcon:hover,#cc:hover,#open:hover{translate:0 -1px}
+#theme:hover svg{rotate:15deg}
+#settings:hover svg{rotate:36deg}
+#theme svg,#settings svg{transition:rotate .4s var(--ease)}
+#close:hover{background:var(--ink);color:var(--pageBg)}
+.inkPulse{position:fixed;pointer-events:none;border:1px solid currentColor;z-index:50;border-radius:50%;aspect-ratio:1;
+ width:32px;margin:-16px;animation:ink .38s var(--ease) both}
+@keyframes ink{from{opacity:.38;scale:.24}to{opacity:0;scale:1.38}}
+@keyframes selectOn{from{opacity:.65;scale:.965}to{opacity:1;scale:1}}
+@media(max-width:1140px){
+ #dashboard article:not(.zoom) .heading .config{width:18px}
+ #dashboard article:not(.zoom) .heading .mini{font-size:10px}
+ #dashboard article:not(.zoom) h2{font-size:12px}
+ #dashboard article:not(.zoom) .heading .expand{width:20px}
+ #dashboard article:not(.zoom) .measure small{font-size:9.7px}
+}
+@media(max-width:990px){nav#views{--tab:72px;left:47%}}
+@media(max-height:675px){
+ #dashboard article:not(.zoom) .measure{margin-top:2px;padding-top:3px}
+ #dashboard article:not(.zoom) #meterBody{padding-top:1px;padding-bottom:4px}
+ #dashboard article:not(.zoom) .heading{--hd:32px}
+ #dashboard article:not(.zoom) #levelsC{min-height:24px}
+}
+@media(prefers-reduced-motion:reduce){#entry{display:none!important}}
+body.exiting{pointer-events:none!important;cursor:default}
+body.exiting *{pointer-events:none!important}
+
+@media(max-height:650px){#dashboard article:not(.zoom) #levelsC{height:53%;min-height:42px}}
+#dashboard article:not(.zoom):focus-visible{outline:0;box-shadow:0 0 0 1px var(--accent)}
+#dialog{animation:none}
+body.selecting:after{animation:selectFade .31s var(--ease)}
+@keyframes selectFade{from{opacity:0}to{opacity:1}}
+#toast{bottom:calc(var(--footerH) + 2.3vh)}
+body:has(#lyrics:not([hidden])) #toast{pointer-events:none}
+#fileRail:after{background:var(--accent)}
+.lyricLine>span{transition:scale .24s var(--ease),text-shadow .22s}
+.lyricLine:not(.is-active):hover>span:first-child{text-shadow:0 0 .3em var(--barBorder)}
+.lyricLine:hover{transition:opacity .15s ease,filter .18s ease}

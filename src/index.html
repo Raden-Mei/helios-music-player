@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' blob:; img-src 'self' data: blob:; media-src blob:; worker-src blob:; connect-src 'self';">
+<title>Helios · 音乐播放器</title><style>/*STYLE*/</style></head>
+<body data-view="monitor">
+<canvas id="stage" aria-hidden="true"></canvas>
+<header>
+  <div class="brand" title="Helios  ·  音乐播放器">
+    <span class="heliosWord">Helios</span>
+  </div>
+  <nav id="views" aria-label="界面布局"><b></b><button data-go="monitor" title="监测首页 · 1"><i data-i="panels"></i>监测</button><button data-go="lyrics" title="纯字幕 · 2"><i data-i="lyrics"></i>纯字幕</button><button data-go="stage" title="声像分栏 · 3"><i data-i="orbit"></i>声像分栏</button></nav>
+  <div class="stretch"></div>
+  <div class="toolbar">
+    <button id="overlayToggle" title="声像叠影：在监测首页的歌词后方叠加实时声像  V" aria-pressed="false"><i data-i="layers"></i><span>声像叠影</span><i class="switch"><b></b></i></button>
+    <button id="source" class="select"><span class="dot"></span><span id="sourceName">系统音频</span><i data-i="down"></i></button>
+    <button class="icon" id="theme" title="切换深浅外观 T"></button>
+    <button class="icon" id="freeze" title="冻结分析  F"><i data-i="freeze"></i></button>
+    <button class="icon" id="settings" title="播放器设置 · 按 T 切换深浅外观"><i data-i="settings"></i></button>
+  </div>
+  <div class="caption">
+    <button class="icon" id="min" title="最小化"><i data-i="min"></i></button>
+    <button class="icon" id="max" title="最大化"><i data-i="max"></i></button>
+    <button class="icon" id="close" title="关闭"><i data-i="close"></i></button>
+  </div>
+</header>
+<div id="entry" aria-hidden="true"></div>
+<section id="standby" aria-label="选择音乐" hidden>
+  <h2>从一首歌开始</h2>
+  <p>拖入音乐文件，或直接播放系统音频</p>
+  <div class="idleActions"><button id="browseHelios">浏览曲库 <kbd>Ctrl K</kbd></button><button id="openHelios">打开文件</button></div>
+</section>
+<aside id="fileRail" hidden><div id="rack"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>SECTION</span><div id="fileType"></div><div id="fileList"></div></aside>
+<section id="fieldLayer" aria-label="实时声像" aria-hidden="true" data-slot="S01">
+  <div class="heading fieldHeading">
+    <h2><i data-i="orbit"></i>实时声像</h2>
+    <button id="fieldLook" class="mini" title="切换声像显示方式">静域 <i data-i="down"></i></button>
+    <span class="stretch"></span>
+    <span id="fieldModeLabel" class="fieldMode">DAY / DIFFUSE</span>
+    <span id="fieldCount" class="fieldCount" title="匿名跟踪组上限 12；不是声源数量">0</span><small title="匿名跟踪组，不是声源数量">跟踪组</small>
+    <button id="fieldExpand" class="icon expand" title="聚焦声像" aria-label="聚焦声像"><i data-i="expand"></i></button>
+  </div>
+  <canvas id="imagingC" aria-label="立体声声像区域，悬停查看读数"></canvas>
+  <div id="fieldPin" hidden></div>
+  <div class="fieldLegend"><span><i></i>峰簇 / 残差谱带 · 相对强度</span><span>横向 · RMS 平衡</span><span>纵向 · 频带位置（Hz 对数）</span></div>
+</section>
+<section id="lyrics" aria-label="同步歌词，滚动浏览或单击跳转" hidden tabindex="0"><div id="lyricStage"></div></section>
+<button id="captionHint" hidden title="打开歌词与字幕菜单"><i data-i="cc"></i>载入歌词</button>
+<div id="shade"></div><main id="dashboard">
+  <article id="spectrum">
+    <div class="heading"><h2><i data-i="freq"></i>实时频谱</h2>
+      <button class="key" id="hold" title="切换峰值保持"><span></span>峰值保持</button>
+      <div class="stretch"></div>
+      <button class="mini" id="plot">曲线 <i data-i="down"></i></button>
+      <button class="mini" id="fft">FFT 8192 <i data-i="down"></i></button>
+    </div>
+    <div class="plot"><canvas id="fftC"></canvas></div>
+    <div class="stats" id="frequencyStats">
+      <div title="20 Hz 至 20 kHz 范围内能量最高的频率"><small>主频</small><b id="dominant">—</b><em>Hz</em></div>
+      <div title="按各频率的功率加权平均"><small>频谱重心</small><b id="centroid">—</b><em>Hz</em></div>
+      <div title="累计能量达到 85% 的频率"><small>滚降频率</small><b id="rolloff">—</b><em>Hz</em></div>
+      <div title="400 ms 内样本峰值与均方根电平之差"><small>峰均比</small><b id="crest">—</b><em>dB</em></div>
+    </div>
+  </article>
+  <article id="wave">
+    <div class="heading"><h2><i data-i="wave"></i>波形</h2><div class="stretch"></div><button id="waveMode" class="mini">立体声 <i data-i="down"></i></button><button class="mini" id="span">8 s <i data-i="down"></i></button></div>
+    <div class="plot"><canvas id="waveC"></canvas></div>
+  </article>
+  <article id="heat">
+    <div class="heading"><h2><i data-i="heat"></i>频谱热力图</h2><div class="stretch"></div><button class="ramp" id="range" title="调整显示动态范围"><span id="floor">−90</span><span class="gradient"></span>0 dB</button></div>
+    <div class="plot"><canvas id="heatC"></canvas></div>
+  </article>
+  <article id="loudness">
+    <div class="heading"><h2><i data-i="level"></i>响度与电平</h2><div class="stretch"></div><button class="icon" id="reMeter" title="重新开始测量  R"><i data-i="reset"></i></button></div>
+    <section id="meterBody">
+      <div id="reading"><div><b id="momentary">—</b><em>LUFS</em></div><button id="luMode" class="mini">瞬时响度 <i data-i="down"></i></button></div>
+      <canvas id="levelsC"></canvas>
+      <div class="measure">
+        <div title="最近 3 秒"><small id="m1Title">短时 LUFS</small><b id="short">—</b></div>
+        <div title="经绝对门限与相对门限筛选的平均响度"><small id="m2Title">综合 LUFS</small><b id="integrated">—</b></div>
+        <div title="本次测量的最高真峰值，4 倍过采样估算"><small>真峰值 dBTP</small><b id="tp">—</b></div>
+      </div>
+    </section>
+  </article>
+  <article id="bands">
+    <div class="heading"><h2><i data-i="bars"></i>频段能量</h2><div class="stretch"></div><small>20 Hz – 20 kHz</small></div>
+    <div class="plot"><canvas id="bandsC"></canvas></div>
+  </article>
+  <article id="phase">
+    <div class="heading"><h2><i data-i="phase"></i>相位示波器</h2><div class="stretch"></div><small>M / S</small></div>
+    <div class="phaseRow"><div class="plot"><canvas id="phaseC"></canvas></div>
+    <div class="phaseValues"><div><small title="左右声道 400 ms 零延迟相关系数；不是双耳 IACC">左右相关 ρ</small><b id="corr"></b><span class="meter"><i id="corPos"></i></span></div><div><small title="左右散布矩阵短轴/长轴均方根比；0–1 无量纲，不是混响或感知宽度">去相关 w</small><b id="width"></b></div><div><small title="按声道 RMS 计算的相对平衡，不是声源方向或能量占比">RMS 平衡</small><b id="balance"></b></div></div></div>
+  </article>
+  <article id="stereo">
+    <div class="heading"><h2><i data-i="balance"></i>分频声像</h2><div class="stretch"></div><small>L / R</small></div>
+    <div class="plot"><canvas id="stereoC"></canvas></div>
+  </article>
+  <article id="trend">
+    <div class="heading"><h2><i data-i="trend"></i>响度历史</h2>
+      <div class="stretch"></div><div class="legend"><span>瞬时</span><span>短时</span><span>综合</span></div><small>60 s</small></div>
+    <div class="plot"><canvas id="trendC"></canvas></div>
+  </article>
+  <article id="detail">
+    <div class="heading"><h2><i data-i="sliders"></i>信号统计</h2><div class="stretch"></div><button id="export" class="mini"><i data-i="copy"></i>复制数据</button></div>
+    <div id="metrics"></div>
+  </article>
+</main>
+<footer>
+  <div id="nowPlaying">
+    <canvas width="160" height="160" id="cover"></canvas>
+    <div class="trackText"><strong id="track">系统音频</strong><span id="format">正在连接播放设备</span></div>
+  </div>
+  <div class="transport">
+    <button class="icon" id="open" title="打开音频文件  Ctrl + O"><i data-i="folder"></i></button>
+    <button class="icon" id="shuffle" title="随机播放"><i data-i="shuffle"></i></button>
+    <button class="icon" id="prev" title="上一首"><i data-i="prev"></i></button>
+    <button id="play" title="打开音频文件"><i data-i="play"></i></button>
+    <button class="icon" id="next" title="下一首"><i data-i="next"></i></button>
+    <button class="icon" id="repeat" title="顺序播放"><i data-i="repeat"></i></button>
+    <button class="icon" id="favorite" title="喜欢 · 加入「我喜欢的音乐」"><i data-i="heart"></i></button>
+  </div>
+  <div class="scrub"><time id="elapsed">00:00</time><input type="range" id="seek" min="0" max="1000" value="0" aria-label="播放进度"><time id="duration">00:00</time></div>
+  <div class="extras"><button class="icon" id="cc" title="同步字幕"><i data-i="cc"></i></button>
+    <button class="icon" id="volumeIcon" title="播放器静音  M"><i data-i="volume"></i></button>
+    <input type="range" id="volume" min="0" max="100" value="68" aria-label="播放器音量">
+    <span class="line"></span>
+    <button class="icon" id="list" title="播放队列与歌单  U"><i data-i="list"></i></button>
+  </div>
+</footer>
+<div id="sceneSweep" aria-hidden="true"></div>
+<div id="dialog" hidden></div>
+<div id="tip" hidden></div>
+<div id="toast" role="status"></div>
+<div id="drop"><i data-i="folder"></i>松开以添加到播放列表</div>
+<input type="file" id="pick" hidden multiple accept=".lrc,.srt,.vtt,audio/*,.flac,.ogg,.opus,.m4a,.wav,.aac,.mp3,.webm">
+<input type="file" hidden id="textPick" accept=".lrc,.srt,.vtt"><audio id="audio" preload="metadata"></audio>
+<script>/*CODE*/</script></body></html>

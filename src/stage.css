@@ -1,0 +1,88 @@
+@property --lift {syntax:"<number>";inherits:false;initial-value:0}
+@property --tuck {syntax:"<number>";inherits:false;initial-value:0}
+
+#stage,#shade,main{position:fixed;inset:0;width:100%;height:100%}
+#stage{outline:0;z-index:0;display:block;cursor:grab;touch-action:none;background:#e9eef4}
+main,#shade{pointer-events:none}
+#shade{z-index:5;opacity:0;backdrop-filter:blur(13px) saturate(.95);background:rgba(205,217,231,.26);transition:opacity .34s}
+body.night #shade{background:rgba(4,8,20,.46)}
+body.expanded #shade{opacity:1;pointer-events:auto}
+
+main{display:block;z-index:6;margin:0;padding:0;isolation:isolate;--orbit:0;--rise:0;--glassW:clamp(218px,23vw,520px);--height:clamp(148px,21.2vh,268px);--twist:24deg}
+#dashboard article{
+  width:var(--glassW);height:var(--height);position:absolute;
+  left:calc(50% + var(--side)*min(35.2vw,50vw - var(--glassW)*.55) - var(--glassW)/2);
+  top:calc(47.8vh - var(--height)*.5);right:auto;bottom:auto;
+  display:flex;flex-direction:column;background:var(--glass);backdrop-filter:var(--blur);
+  border:1px solid var(--glassBorder);border-radius:clamp(16px,1.35vw,26px);box-shadow:var(--shadow);
+  pointer-events:auto;overflow:hidden;cursor:pointer;transform-origin:center;outline:0;
+  transition:opacity .3s,box-shadow .3s,filter .32s,background-color .28s,border-color .28s;
+}
+#dashboard article[hidden]{display:none}
+#dashboard article:focus-visible{box-shadow:0 0 0 2px var(--accent),var(--shadow)}
+#dashboard article.over:not(.zoom){background-color:var(--glassHover);box-shadow:var(--shadowHover);border-color:var(--glassBorder)}
+#dashboard article .expand{transition:background .18s,transform .25s,color .18s}
+#dashboard article .expand:hover{transform:scale(1.1)}
+#dashboard article .heading .mini:active{transform:scale(.93)}
+#dashboard article .heading button:focus-visible{outline-color:var(--accent)}
+
+#dashboard article:not(.zoom).over{--lift:1;z-index:2}
+#dashboard article:not(.zoom):focus-visible{--lift:1}
+body.folded #dashboard{pointer-events:none}
+
+#dashboard .heading{gap:4px;padding:1px calc(var(--pad) - 4px) 0 var(--pad)}
+#dashboard article:not(.zoom) :is(#plot,#waveMode,.key,#frequencyStats,.legend){display:none}
+#dashboard article:not(.zoom) .heading .mini{font-size:11px}
+#dashboard article:not(.zoom) .measure{border-top:1px solid var(--hair);margin-top:5px;padding-top:7px}
+#dashboard article:not(.zoom) .measure>div{border:none;padding-left:6px}
+#dashboard article:not(.zoom) .measure>div:first-child{padding-left:0}
+#dashboard article:not(.zoom) .measure small{font-size:10.5px;margin-bottom:3px}
+#dashboard article:not(.zoom) .measure b{font-size:clamp(14px,1.08vw,19px);letter-spacing:0}
+#dashboard article:not(.zoom) #meterBody{padding-bottom:clamp(8px,1.25vh,14px)}
+#dashboard article:not(.zoom) #levelsC{height:36%;min-height:36px;margin:1px auto}
+#dashboard article:not(.zoom) #reading b{font-size:clamp(23px,3.1vh,38px);letter-spacing:-.8px}
+#dashboard article:not(.zoom) .ramp{font-size:10.5px;padding:0 3px}
+#dashboard article:not(.zoom) .gradient{width:clamp(34px,2.6vw,48px);height:6px}
+
+/* Focused panel */
+article.zoom{border-radius:24px!important}
+article.zoom .heading{height:62px!important;padding:2px 22px 0 24px}
+article.zoom .heading h2{font-size:18px}
+article.zoom .heading .mini{font-size:12px;padding:0 10px;height:30px;background:var(--hoverSoft)}
+article.zoom .heading .icon{width:32px;height:32px}
+article.zoom .phaseValues{max-width:260px;justify-content:center;gap:28px;padding:0 36px 0 0}
+article.zoom .phaseValues small{font-size:14px}
+article.zoom .phaseValues b{font-size:26px}
+article.zoom #meterBody{padding:2% 5% 4%;max-height:660px}
+article.zoom #reading b{font-size:62px}
+article.zoom .measure b{font-size:27px}
+article.zoom .measure small{font-size:13px;margin-bottom:9px}
+body.expanded #dashboard article:not(.zoom){opacity:0!important;pointer-events:none;display:flex!important}
+body.expanded #dashboard article[hidden]{display:none!important}
+body.expanded #dashboard article.zoom{
+  transform:none;position:absolute;--wide:min(74vw,1300px);--high:min(66vh,760px);
+  left:calc(50% - var(--wide)*.5);top:calc(47.5% - var(--high)*.5);width:var(--wide);height:var(--high);z-index:9;
+  cursor:default;background:var(--glassZoom);box-shadow:var(--menuShadow);backdrop-filter:blur(34px) saturate(1.3);
+}
+body.expanded #dashboard article.zoom .heading{height:62px!important}
+
+@media(max-width:1250px){
+  main{--twist:22deg}
+
+}
+@media(max-width:1050px){
+  main{--twist:20deg}
+
+}
+@media(max-height:760px){
+  main{--height:clamp(148px,20.9vh,268px)}
+  #dashboard article:not(.zoom) #meterBody{padding-bottom:7px}
+  #dashboard article:not(.zoom) .measure{padding-top:4px;margin-top:4px}
+  #dashboard article:not(.zoom) .measure small{font-size:9.8px}
+  #dashboard article:not(.zoom) .measure b{font-size:13px}
+  #dashboard article:not(.zoom) #levelsC{min-height:30px;height:32%}
+  #dashboard article:not(.zoom) #reading{min-height:20px}
+  #dashboard article:not(.zoom) #reading b{font-size:22px}
+
+}
+

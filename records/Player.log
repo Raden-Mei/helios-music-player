@@ -1,0 +1,54 @@
+scale 0.666666666666667 screen {X=0,Y=0,Width=3840,Height=2088}
+log:PHASE 1
+log:{"mode":"preview","current":-1,"paused":true,"pos":0,"queue":[],"dark":false,"view":"monitor","q":"","open":false}
+shot player-home
+shot player-night
+log:PASS Helios idle view without synthetic data
+log:PASS native input file + sibling cover outside library
+log:PASS direct file playback
+log:{"mode":"file","current":0,"paused":false,"pos":0.061333,"queue":[["direct.wav",false]],"dark":false,"view":"monitor","q":"","open":false}
+log:PASS direct import tags
+log:PASS album art viewer decodes full-size PNG
+shot player-cover
+log:PASS multi-field search and track number
+log:covers [["embedded.wav",true,"639342411708468788"],["direct.wav",true,"0"],["星尘间奏.wav",true,"750136062543"],["夜航练习曲.wav",false,"639341992400000000"],["晨光练习曲.wav",true,"750030071631"]]
+log:PASS embedded, sibling and folder thumbnail rendering
+log:selection {"query":"夜航","likedOnly":false,"top":0,"batch":true,"marked":["t13D1C0C01D60C81E26BF611B97C44E27","t0E2D583D8F782376D71279641B82DFE7"]}
+log:PASS selection survives search
+log:PASS batch favorites, remove and add
+log:PASS add multiple to custom playlist
+shot player-library
+log:PASS compact layout
+shot player-compact
+log:PASS play next order preserves current
+log:PASS append selection
+log:PASS remove requires confirmation
+log:PASS remove multiple without interrupting current
+log:PASS remove from playlist only
+log:{"mode":"file","current":0,"paused":true,"pos":3.72,"queue":[["direct.wav",false],["晨光练习曲.wav",false],["夜航练习曲.wav",false]],"dark":true,"view":"lyrics","q":"夜航","open":true}
+log:PASS animated close acknowledged
+scale 0.666666666666667 screen {X=0,Y=0,Width=3840,Height=2088}
+log:PHASE 2
+log:{"mode":"file","current":0,"paused":true,"pos":3.72,"queue":[["direct.wav",false],["晨光练习曲.wav",true],["夜航练习曲.wav",false]],"dark":true,"view":"lyrics","q":"夜航","open":true}
+log:PASS direct import resume at 3.72 paused
+log:PASS one missing entry preserves other tracks
+log:PASS theme, view, library and search restored
+log:PASS favorites persisted
+log:PASS selection restored
+shot player-offline
+log:PASS skip missing track
+log:PASS animated close acknowledged
+scale 0.666666666666667 screen {X=0,Y=0,Width=3840,Height=2088}
+log:PHASE 3
+log:{"mode":"file","current":2,"paused":true,"pos":2.54,"queue":[["direct.wav",false],["晨光练习曲.wav",false],["夜航练习曲.wav",false]],"dark":true,"view":"lyrics","q":"夜航","open":false}
+log:PASS queue drawer and second position restored
+log:PASS reconnected file in original position
+log:PASS play selected and close library
+log:PASS explicit clear removes saved queue
+log:PASS animated close acknowledged
+scale 0.666666666666667 screen {X=0,Y=0,Width=3840,Height=2088}
+log:PHASE 4
+log:{"mode":"preview","current":-1,"paused":true,"pos":0,"queue":[],"dark":true,"view":"lyrics","q":"晨光","open":false}
+log:PASS restart after clear remains empty
+log:PASS opt out clears last state
+log:PASS animated close acknowledged

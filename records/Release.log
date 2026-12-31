@@ -1,0 +1,140 @@
+scale 0.666666666666667 screen {X=0,Y=0,Width=3840,Height=2088}
+log:release QA start
+log:PASS 5.0 监测首页 is the default view
+log:PASS 监测 tab active in three-view navigation
+log:PASS 5.0 home shows all six tilted monitor cards A01 B01 A02 B02 B03 A03
+log:PASS 5.0 home keeps 46vw central lyric lane
+log:PASS 5.0 home lays monitor cards on both sides of lyrics
+log:PASS 5.0 home lyric waterfall renders on landing page
+log:PASS home remains free of new-view chrome
+log:shot 00-home-day view=monitor 1440x900 mode=system
+shot 00-home-day
+log:PASS theme button starts a page-level View Transition reveal
+log:PASS theme transition settles cleanly into 石墨 {"themeVT":true,"cls":""}
+log:PASS theme reveal releases layer ownership
+log:shot 00-home-night view=monitor 1440x900 mode=system
+shot 00-home-night
+log:PASS 5.0 home night tensor grid stays neutral {"maxDiff":3,"mean":31.659465020576167,"n":1296}
+log:PASS overlay is off on the pristine 5.0 home
+log:PASS overlay toggle lives inside the monitor page toolbar, not as a page tab
+log:PASS overlay toggle turns sound image on in place
+log:PASS overlay keeps all six home cards and lyric waterfall in place
+log:PASS overlay layer fades in behind the lyric lane
+log:PASS overlay stacks behind lyrics and cards
+log:PASS live sound-image tracker produces regions {"objects":12,"nodes":14,"draws":34,"w":749,"h":743}
+log:PASS overlay sound-field canvas stays inside stage 749x743
+log:PASS sound-image keeps animating while demo plays
+log:PASS sound image centre dead-band fix 0 / -0.76 / 0.76
+log:PASS region opacity follows level
+log:PASS region opacity follows coherence
+log:shot 01-overlay-day view=monitor 1440x900 mode=system
+shot 01-overlay-day
+log:shot 02-overlay-night view=monitor 1440x900 mode=system
+shot 02-overlay-night
+log:PASS night background is pure neutral black/gray {"maxDiff":3,"mean":32.356035437430776,"n":1806}
+log:PASS night sound image is monochrome gray/white {"maxDiff":0,"nodes":14}
+log:PASS V retracts overlay without disturbing the 5.0 home
+log:PASS V brings the overlay back in place
+log:PASS monitor → stage uses live motion without glass snapshots
+log:PASS split: one switchable monitor card
+log:PASS split cards stay inside header/footer safe area
+log:PASS sound image is the same-width lower-left sibling card
+log:PASS caption lane is right column, aligned to monitor card top
+log:PASS cards share vertical rhythm 429 / 266
+log:PASS field starts in rest state
+log:PASS field card hover-lifts like monitor card
+log:PASS monitor card carries its own 01 / 06 pager
+log:PASS pager opens six-window chooser
+log:PASS window switch morphs new card in wave
+log:PASS only selected monitoring window remains
+log:PASS pager restores spectrum window
+log:PASS PageDown advances monitoring window
+log:PASS monitor card expands
+log:PASS expanded monitor becomes wide reading surface
+log:PASS Escape returns monitor to split card
+log:PASS sound-image card expands with same zoom grammar
+log:shot 06-field-focus-night view=stage 1440x900 mode=system
+shot 06-field-focus-night
+log:PASS Escape restores sound-image card
+log:PASS field card switches to contour look
+log:PASS field card switches to particle look
+log:PASS region pin exposes analysis readout
+log:PASS second click releases region
+log:PASS night split workbench is entirely neutral B/W {"bg":3,"field":0}
+log:PASS pure lyric theatre hides all analysis chrome
+log:PASS pure lyric view preserves nav active state
+log:shot 05-lyrics-night view=lyrics 1440x900 mode=system
+shot 05-lyrics-night
+log:PASS key 3 selects split workbench
+log:PASS key 1 returns to 5.0 monitor home
+log:PASS key 2 selects pure lyric theatre
+log:PASS H toggles back to 5.0 monitor home
+log:PASS release defaults loaded
+log:PASS VTT & SRT timestamps
+log:PASS bilingual LRC merge
+log:PASS embedded ID3v2.4 USLT
+log:PASS embedded ID3 SYLT
+log:PASS embedded ID3 TXXX unsynced
+log:PASS embedded FLAC Vorbis lyrics
+log:PASS embedded Ogg Opus lyrics
+log:PASS embedded MP4 ©lyr lyrics
+log:PASS embedded WAV ID3 lyrics
+log:PASS local file PCM, FFT main 1 kHz, synced captions
+log:PASS click lyric seeks real audio to cue
+log:PASS multiline and bilingual lyrics never collide
+log:PASS bilingual layout keeps translation at fixed 0.48× {"base":47.5,"ratios":[{"active":true,"main":0.86,"trans":0.48}]}
+log:PASS subtitle mode: original only
+log:PASS subtitle mode: translation only
+log:PASS subtitle mode: bilingual restored
+log:PASS shuffle toggles in transport
+log:PASS shuffle picks a different queued track
+log:PASS next track starts local 440 Hz track
+log:PASS repeat mode cycles
+log:PASS playback speed 1.25× applies
+log:PASS freeze pauses analysis only
+log:PASS local library fixture discovered 3 items
+log:shot 09-library-day view=stage 1440x900 mode=file
+shot 09-library-day
+log:PASS library rows expose ＋歌单 affordance
+log:PASS add-to-playlist menu opens above library
+log:PASS library item added to 我喜欢的音乐
+log:PASS library closes cleanly
+log:PASS create playlist
+log:PASS playlist stores ordered library references without duplicates
+log:PASS playlist reorder works
+log:PASS playlist rename
+log:PASS empty playlist rename rejected
+log:PASS curator drawer shows playlist detail with 2 tracks
+log:shot 07-playlist-day view=stage 1440x900 mode=file
+shot 07-playlist-day
+log:PASS create playlist from drawer form
+log:PASS delete non-system playlist
+log:PASS favorite system playlist is protected
+log:PASS play playlist materializes ordered local tracks
+log:PASS playlist track loads sidecar lyrics
+log:PASS curator drawer closes after starting playback
+log:shot 03-stage-day view=stage 1440x900 mode=file
+shot 03-stage-day
+log:shot 04-stage-night view=stage 1440x900 mode=file
+shot 04-stage-night
+log:PASS real track in night stage stays strictly grayscale
+log:shot 05-lyrics-night view=lyrics 1440x900 mode=file
+shot 05-lyrics-night
+log:PASS playlist materializes only requested track
+log:PASS lazy next reads audio and embedded captions
+log:PASS lazy previous restores audio and sidecar
+log:PASS queue drawer mirrors transport queue
+log:shot 08-queue-day view=stage 1440x900 mode=file
+shot 08-queue-day
+log:PASS heart toggles current track in favorites
+log:PASS second heart click restores favorite state
+log:PASS queue reorder keeps current track selected
+log:PASS queue reorder restores order
+log:PASS save current queue as persistent playlist
+log:PASS playlists persist to local storage
+log:PASS clear queue stops transport and resets state
+log:PASS collection closes cleanly
+log:shot 10-settings-day view=monitor 1440x900 mode=system
+shot 10-settings-day
+log:SUMMARY PASS=110 FAIL=0 ERROR=0
+log:PASS animated close acknowledged

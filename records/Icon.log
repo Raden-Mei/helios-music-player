@@ -1,0 +1,54 @@
+Helios 1.0.4 · 应用图标与首次引导生命周期核验
+日期：2026-12-31（Asia/Hong_Kong）
+
+[ICO 资源]
+9 帧：16、20、24、32、40、48、64、128、256
+16–128：32 位 BGRA DIB（BITMAPINFOHEADER + XOR 像素 + AND 掩码）
+256：PNG 压缩
+透明区域：四角 alpha=0；中心为白色 H 笔画
+
+[Helios.exe（SHA-256 BBA4F53FE8AAFFC588C433C6B4B3CC7B9B200596E8035432A65AFB7340DAEBB8）的 RT_GROUP_ICON]
+RT_GROUP_ICON #32512，9 个条目，csc 嵌入的 RT_ICON #2–#10 大小全部与组声明一致
+16x16   DIB 1128 bytes
+20x20   DIB 1720 bytes
+24x24   DIB 2440 bytes
+32x32   DIB 4264 bytes
+40x40   DIB 6760 bytes
+48x48   DIB 9640 bytes
+64x64   DIB 16936 bytes
+128x128 DIB 67624 bytes
+256x256 PNG 11882 bytes
+版本资源保持 FileVersion/ProductVersion 1.0.4.0
+
+[正式 EXE 的 Win32 窗口/任务栏实测]
+以 --portable 启动独立隔离副本
+任务栏按钮：Helios - 1 个运行窗口
+任务栏 Appid：Raden-Mei.Helios.MusicPlayer
+GWL_EXSTYLE：0x50000（含 WS_EX_APPWINDOW），窗口可见
+WM_GETICON ICON_SMALL ：有效 HICON，24x24，32bpp
+WM_GETICON ICON_BIG   ：有效 HICON，128x128，32bpp
+WM_GETICON ICON_SMALL2：有效 HICON，24x24，32bpp
+物理任务栏按钮区域截图复核：可见深色圆角底与白色 H 笔画；亮色中性笔画像素 204，未出现通用白纸图标。
+多尺寸 ICO 为各档 DPI 提供原生位图，并显式设置窗口大小图标和任务栏身份。
+
+[独立 ICO 与桌面快捷方式]
+仓库根目录 Helios.ico：122544 字节，SHA-256 5FF6151E3794EC2006A527AD74260FF38110D7638850B324217AF1C7057F9944
+Windows 便携包根目录与 Release 附件包含同一 Helios.ico
+快捷方式由标准 Shell Link（IShellLinkW + IPersistFile）创建，目标为发布版 Helios.exe，图标明确指向用户本机 Helios.ico
+Explorer 实际桌面渲染复核：快捷方式单元格为深色圆角方块上的白色 H 笔画，左下角保留标准快捷方式箭头；区域统计中性高亮像素 1191、深色图标像素 3115
+说明：仅把快捷方式图标指向 EXE 的内部资源索引会回退成通用白页；独立 ICO 能稳定被桌面快捷方式解析
+
+[正式 EXE · 首次启动与中途关窗]
+全新 --portable 隔离档案，无 QA 注入
+第一次启动：自动出现引导，title=你好，欢迎使用 Helios，主按钮=开始认识 Helios
+仍在欢迎步骤、未点跳过/完成：WebView Local Storage 记录 helios.onboarding.v1=done
+直接点击窗口关闭按钮（未点跳过/完成）
+以同一档案第二次启动：等待 3 秒后无障碍树中无 tourLayer/tourCard/欢迎标题，正常首页可见
+
+[隔离 QA-Tour.exe · 33 条断言]
+manual replay does not claim the first-run showing
+automatic start opens the fresh profile once
+automatic showing persists the seen flag before dismissal
+automatic start stays closed after the first showing
+SUMMARY PASS=33 FAIL=0 ERROR=0
+另有原生 PASS animated close acknowledged

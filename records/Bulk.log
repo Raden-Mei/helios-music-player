@@ -1,0 +1,35 @@
+scale 0.666666666666667 screen {X=0,Y=0,Width=3840,Height=2088}
+log:BENCH cold {"ms":721,"unchanged":false,"reused":0,"truncated":false,"skipped":0,"roundTrip":931,"heartbeats":110}
+log:PASS 6000 indexed, UI event loop active during scan
+log:PASS bounded DOM, full virtual height :: 11 rows
+log:PASS Ctrl+K opens and focuses search
+log:PASS migrate unique legacy track only, preserve v1 data
+log:BENCH rescan {"ms":15,"unchanged":true,"reused":6000,"truncated":false,"skipped":0,"roundTrip":17}
+log:PASS stable ID and all entries reused
+log:PASS fullwidth + accents + independent terms
+log:PASS unique drag match, ambiguous match rejected
+log:PASS IME preedit deferred
+log:PASS IME committed once
+log:PASS multi-field narrowing
+log:PASS backspace widens results
+log:BENCH search {"n":100,"medianMs":2.1,"p95Ms":2.9,"maxMs":4.2,"maxRows":11}
+log:PASS search DOM bounded through 100 runs
+log:PASS last row reachable
+log:PASS like does not reset scroll
+log:PASS likes-only excludes unmatched reference
+log:PASS unlike from filter
+log:PASS undo restores item
+log:PASS keyboard selection and favorite
+log:PASS favorites restored from storage
+shot bulk-light
+log:PASS compact layout at 928x600
+log:PASS no horizontal overflow
+log:PASS root chip not clipped
+shot bulk-compact
+log:PASS batch selection across all virtual rows
+log:PASS all 6000 entries saved for resume
+log:PASS bounded long play queue
+log:PASS all selection includes last queue page
+log:PASS remove 5999 tracks across windows
+log:SUMMARY PASS=27 FAIL=0
+log:PASS animated close acknowledged

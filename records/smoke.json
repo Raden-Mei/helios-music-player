@@ -1,0 +1,24 @@
+[
+  {
+    "round": 1,
+    "alive": true,
+    "version": "1.0.4.0",
+    "responding": true,
+    "title": "Helios 1.0.4  ·  音乐播放器",
+    "isolated": true,
+    "closeRequested": true,
+    "exitCode": 0,
+    "geometry": "705,309,2430,1470,0"
+  },
+  {
+    "round": 2,
+    "alive": true,
+    "version": "1.0.4.0",
+    "responding": true,
+    "title": "Helios 1.0.4  ·  音乐播放器",
+    "isolated": true,
+    "closeRequested": true,
+    "exitCode": 0,
+    "geometry": "705,309,2430,1470,0"
+  }
+]

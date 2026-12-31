@@ -1,0 +1,16 @@
+# build output, generated releases and local artifacts
+src/build/
+dist/
+artifacts/
+*.lnk
+*.user
+.vs/
+# profiles and browser data must never be committed
+Helios-profile/
+**/Helios-profile/
+**/testprofile/
+**/View/
+# OS / editor clutter
+Thumbs.db
+.DS_Store
+desktop.ini

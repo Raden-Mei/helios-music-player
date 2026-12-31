@@ -1,0 +1,59 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout tagged source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build and verify
+        shell: powershell
+        run: |
+          $root = $env:GITHUB_WORKSPACE
+          & "$root\src\build.ps1"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node "$root\src\test.cjs"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node "$root\src\acoustics.cjs"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package assets and checksums
+        shell: powershell
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart("v")
+          & "$env:GITHUB_WORKSPACE\scripts\package-release.ps1" -Version $version -SkipBuild
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Publish GitHub Release
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $title = "Helios " + $tag.TrimStart("v")
+          $ErrorActionPreference = 'SilentlyContinue'
+          gh release view $tag --repo $env:GITHUB_REPOSITORY *> $null
+          $exists = ($LASTEXITCODE -eq 0)
+          $ErrorActionPreference = 'Stop'
+          if ($exists) {
+            Write-Host "Release $tag is already published; keeping its current assets."
+            exit 0
+          }
+          gh release create $tag .\artifacts\* --title $title --notes-file RELEASE_NOTES.md --verify-tag --latest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

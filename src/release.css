@@ -1,0 +1,278 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   HELIOS 1.0 · 5.0 extension layer
+   5.0 is the design system.  Nothing here replaces its chrome: the neutral
+   acoustic-lab palette, optical glass, black blocks, orange pilot light,
+   tilted instrument cards, heading grammar, hover-lift and zoom motion all
+   come from style.css / lab.css / flow.css / archive.css.  This file only
+   lays out the new views and new instruments in that same vocabulary.
+   ══════════════════════════════════════════════════════════════════════════ */
+body{
+  --leftW:clamp(430px,44.2vw,714px);--railGap:clamp(26px,3vw,54px);
+  --fieldH:clamp(200px,29.5vh,322px);
+  --contentTop:calc(var(--barH) + clamp(12px,1.7vh,20px));
+  --contentBottom:calc(var(--footerH) + clamp(16px,2.2vh,24px));
+  --cardTwist:4.4deg;
+}
+#stage{z-index:0}
+#fieldLayer{z-index:3}
+#lyrics{z-index:4}
+#dashboard{z-index:6}
+header{z-index:11}footer{z-index:8}
+#dialog,#tip{z-index:40}#toast{z-index:40}
+#sceneSweep{position:fixed;left:0;top:0;bottom:0;width:1px;z-index:10;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,transparent,var(--accent) 18%,var(--accent) 68%,transparent);
+  box-shadow:0 0 26px 4px var(--activeRing)}
+
+/* 5.0 masthead gets one extra tab; its black sliding block stays untouched. */
+nav#views{--tab:clamp(82px,7.6vw,122px);left:50%}
+nav#views button{letter-spacing:.04em}
+nav#views button .ico{width:15px;height:15px}
+#shuffle.active,#favorite.active{color:var(--accent);background:var(--activeSoft)}
+#favorite.active svg{fill:var(--accent);fill-opacity:.94}
+#favorite.pop svg{animation:heartPop .44s cubic-bezier(.2,.9,.25,1)}
+@keyframes heartPop{0%{scale:.72;rotate:-8deg}48%{scale:1.24;rotate:5deg}100%{scale:1;rotate:0}}
+body.playing #play svg{animation:playBreathe 2.5s ease-in-out infinite}
+@keyframes playBreathe{50%{scale:.91}}
+#shuffle:hover,#favorite:hover{translate:0 -1px}
+/* 5.0-style optional layer switch, living in the monitor home toolbar. */
+#overlayToggle{height:32px;display:inline-flex;align-items:center;gap:6px;padding:0 9px;margin-right:2px;border-right:1px solid var(--hair);border-radius:0;color:var(--muted);font:500 11.5px var(--ui);letter-spacing:.025em;background:transparent;white-space:nowrap;transition:background .2s,color .2s}
+#overlayToggle .ico{width:15px;height:15px;stroke-width:1.65}
+#overlayToggle .switch{width:22px;height:11px;border:1px solid var(--hairStrong);position:relative;display:inline-block;margin-left:1px;background:var(--hoverSoft);flex:none}
+#overlayToggle .switch b{position:absolute;left:1px;top:1px;width:7px;height:7px;background:var(--muted);transition:transform .32s var(--ease),background .22s}
+#overlayToggle:hover{background:var(--hover);color:var(--ink)}
+#overlayToggle.active{background:var(--activeSoft);color:var(--ink)}
+#overlayToggle.active .ico{color:var(--accent)}
+#overlayToggle.active .switch{border-color:var(--accent);background:var(--activeSoft)}
+#overlayToggle.active .switch b{transform:translateX(11px);background:var(--accent)}
+body:not([data-view="monitor"]) #overlayToggle{display:none}
+
+/* During hand-off, motion.js owns transforms. Never re-blur an outgoing card. */
+body.page-motion #dashboard article:not(.zoom),body.page-motion #fieldLayer,body.page-motion #lyrics,body.page-motion #shade{
+  transition:none!important;filter:none!important;
+}
+body.page-motion #dashboard article,body.page-motion #fieldLayer{pointer-events:none!important}
+body[data-view="lyrics"] #dashboard{display:none!important}
+body.page-motion:not(.expanded):not(.field-expanded) #shade{display:none}
+::view-transition{background:var(--pageBg)}
+/* Theme change: a single circular paper/ink wash expands from the theme button
+   across the whole application instead of recolouring elements one by one. */
+html.theme-vt::view-transition-old(root){animation:none;z-index:1}
+html.theme-vt::view-transition-new(root){z-index:2;animation:themeReveal .66s cubic-bezier(.33,1,.68,1) both}
+@keyframes themeReveal{
+  from{clip-path:circle(0 at var(--theme-x,50%) var(--theme-y,50%))}
+  to{clip-path:circle(var(--theme-r,150vmax) at var(--theme-x,50%) var(--theme-y,50%))}
+}
+
+/* ── lyric lanes ──────────────────────────────────────────────────────────── */
+body[data-view="lyrics"] #lyrics{
+  position:absolute;display:block;top:var(--barH);bottom:var(--footerH);height:auto;transform:none;
+  visibility:visible;pointer-events:auto;isolation:isolate;overflow:hidden;touch-action:none;user-select:none;
+  font-family:var(--display);color:var(--ink);opacity:1;
+  mask-image:linear-gradient(transparent,#000 15.5%,#000 84.5%,transparent);z-index:4;
+}
+body[data-view="lyrics"] #lyrics{left:12vw;width:76vw;max-width:none}
+body[data-view="monitor"].overlay-on #lyrics{text-shadow:0 0 20px var(--lyricScrim),0 0 4px var(--lyricScrim)}
+body[data-view="monitor"].overlay-on .lyricLine{text-shadow:0 1px 16px var(--lyricScrim),0 0 3px var(--lyricScrim)}
+body.expanded #lyrics,body.field-expanded #lyrics,#lyrics.off,body.folded #lyrics.off{pointer-events:none;opacity:0;filter:blur(6px)}
+.lyricLine.is-active>span:first-child{text-shadow:0 0 22px var(--lyricScrim)}
+
+/* ── 5.0 instrument cards extended into the split workbench ───────────────── */
+body[data-view="lyrics"] #dashboard{opacity:0!important;visibility:hidden!important;pointer-events:none!important;filter:none!important}
+body[data-view="stage"] #dashboard{
+  position:fixed;left:calc(var(--margin) + 4px);top:var(--contentTop);width:var(--leftW);
+  height:calc(100vh - var(--contentTop) - var(--contentBottom) - var(--fieldH) - 14px);
+  display:block;pointer-events:none;visibility:visible;opacity:1;margin:0;padding:0;
+}
+body[data-view="stage"] #dashboard article:not(.zoom),body[data-view="stage"] #fieldLayer{
+  border:1px solid var(--glassBorder);border-radius:0!important;background:var(--glass);backdrop-filter:var(--blur);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+body[data-view="stage"] #dashboard article:not(.zoom){
+  position:absolute;left:0;top:0;width:100%;height:100%;inset:auto;
+  transform:perspective(1800px) rotateY(var(--cardTwist)) translateZ(0);transform-origin:left center;
+  display:flex;flex-direction:column;opacity:1!important;filter:none!important;visibility:visible!important;pointer-events:auto;
+  --lift:0;--tuck:0;--row:0;--side:1;cursor:pointer;
+  transition:transform .42s var(--ease),box-shadow .34s var(--ease),background-color .27s,border-color .27s,opacity .3s;
+}
+body[data-view="stage"] #dashboard article:not(.zoom).over,body[data-view="stage"] #fieldLayer.over:not(.zoom){
+  transform:perspective(1800px) rotateY(1.15deg) translateY(-3px) translateX(3px);
+  background-color:var(--glassHover);box-shadow:var(--shadowHover);border-color:var(--activeRing);z-index:2;
+}
+body[data-view="stage"] #dashboard article:not(.zoom):before,body[data-view="stage"] #fieldLayer:before{
+  content:attr(data-slot);position:absolute;left:var(--pad);top:0;z-index:3;pointer-events:none;
+  color:var(--muted);font:600 10px/var(--hd) var(--mono);letter-spacing:.04em;
+}
+body[data-view="stage"] #dashboard article:not(.zoom):after,body[data-view="stage"] #fieldLayer:after{
+  content:"";position:absolute;left:0;top:0;width:6px;height:6px;background:var(--ink);z-index:4;pointer-events:none;
+  transition:width .42s cubic-bezier(.2,.74,.22,1),height .42s cubic-bezier(.2,.74,.22,1),background-color .2s;
+}
+body[data-view="stage"] #dashboard article:not(.zoom).over:after,body[data-view="stage"] #dashboard article:not(.zoom):focus-within:after,
+body[data-view="stage"] #fieldLayer.over:after,body[data-view="stage"] #fieldLayer.locked:after,body[data-view="stage"] #fieldLayer:focus-within:after{width:100%;height:2px;background:var(--accent)}
+body[data-view="stage"] #dashboard article:not(.zoom) h2{margin-left:28px;font-size:clamp(13px,1vw,18px);font-weight:650;letter-spacing:.01em}
+body[data-view="stage"] #dashboard article:not(.zoom) .heading{height:var(--hd);padding:0 calc(var(--pad)*.72) 0 var(--pad);gap:3px;background:linear-gradient(90deg,var(--hoverSoft),transparent)}
+body[data-view="stage"] #dashboard article:not(.zoom) .heading:after{content:"";position:absolute;left:var(--pad);right:calc(var(--pad)*.72);bottom:0;height:1px;background:var(--hair)}
+body[data-view="stage"] #dashboard article:not(.zoom) .heading h2 .ico{display:none}
+body[data-view="stage"] #dashboard article:not(.zoom) #plot,
+body[data-view="stage"] #dashboard article:not(.zoom) #waveMode,
+body[data-view="stage"] #dashboard article:not(.zoom) .key{display:inline-flex}
+body[data-view="stage"] #dashboard article:not(.zoom) #frequencyStats{display:flex}
+body[data-view="stage"] #dashboard article:not(.zoom) .legend{display:flex}
+body[data-view="stage"] #dashboard article:not(.zoom) .heading .mini,
+body[data-view="stage"] #dashboard article:not(.zoom) .heading .config{height:25px;padding:0 4px;font:500 11px var(--nums);color:var(--muted);border-radius:0;background:none}
+body[data-view="stage"] #dashboard article:not(.zoom) .heading .mini:hover,
+body[data-view="stage"] #dashboard article:not(.zoom) .heading .config:hover{background:var(--hover);color:var(--ink)}
+body[data-view="stage"] #dashboard article:not(.zoom) .heading .config{width:20px;padding:0;display:grid;place-items:center}
+body[data-view="stage"] #dashboard article:not(.zoom) .heading .expand{width:24px;height:24px;color:var(--muted)}
+body[data-view="stage"] #dashboard article:not(.zoom) .heading .expand .ico{width:14px;height:14px}
+body[data-view="stage"] #dashboard article:not(.zoom) #frequencyStats{height:clamp(42px,5.9vh,58px);border-top:1px solid var(--hair);margin-top:2px}
+body[data-view="stage"] #dashboard article:not(.zoom) .stats small{font-size:10px;color:var(--muted);margin-bottom:2px}
+body[data-view="stage"] #dashboard article:not(.zoom) .stats b{font:500 clamp(14px,1.35vw,22px)/1 var(--nums);color:var(--ink)}
+body[data-view="stage"] #dashboard article:not(.zoom) .measure b{font-size:clamp(13px,1.2vw,20px);font-weight:500}
+body[data-view="stage"] #dashboard article:not(.zoom) .measure small{font-size:clamp(9.5px,.8vw,12px)}
+body[data-view="stage"] #dashboard article:not(.zoom) #reading b{font-size:clamp(25px,3.3vw,40px);font-weight:500}
+body[data-view="stage"] #dashboard .heading{position:relative}
+body.expanded[data-view="stage"] #dashboard{left:0!important;top:0!important;width:100%!important;height:100%!important}
+body[data-view="stage"] #lyrics{
+  position:absolute;display:block;top:var(--contentTop);bottom:var(--contentBottom);
+  left:calc(var(--margin) + 4px + var(--leftW) + var(--railGap));width:calc(100vw - var(--margin)*2 - 8px - var(--leftW) - var(--railGap));
+  height:auto;max-width:none;z-index:4;visibility:visible;pointer-events:auto;transform:none;
+  overflow:hidden;touch-action:none;user-select:none;outline:none;color:var(--ink);
+  mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);opacity:1;transition:opacity .3s,filter .32s;
+  font-family:var(--display);font-size:var(--size);
+}
+body[data-view="stage"] #lyrics.off,body.expanded #lyrics{pointer-events:none;opacity:0;filter:blur(6px)}
+#lyricStage{will-change:transform}
+
+/* ── 5.0 pager: small mono arrows inside the existing card heading ────────── */
+.deckPager{display:inline-flex;align-items:center;margin-left:2px;padding-left:4px;border-left:1px solid var(--hair);flex:none;height:22px}
+body:not([data-view="stage"]) .deckPager{display:none}
+.pagerArrow{width:18px!important;height:21px!important;padding:0;color:var(--muted);display:grid;place-items:center;background:transparent}
+.pagerArrow .ico{width:9px!important;height:9px!important;stroke-width:2!important}
+.pagerArrow:hover{background:var(--hover);color:var(--ink)}
+.pagerPick{height:21px;padding:0 4px;display:inline-flex;align-items:center;color:var(--muted);white-space:nowrap}
+.pagerPick:hover{background:var(--hover);color:var(--ink)}
+.pagerCode{display:none}
+.pagerIdx{font:500 9.5px var(--nums);letter-spacing:.06em;color:var(--muted)}
+#dialog .deckMenuCode{font:700 9.5px var(--mono);color:var(--accent);min-width:27px;letter-spacing:.04em}
+#dialog .pickMark{font:700 12px var(--mono);font-style:normal;color:var(--accent);min-width:18px;text-align:center}
+
+/* ── sound image: same card shell as every 5.0 monitor card ──────────────── */
+#fieldLayer{position:fixed;display:flex;flex-direction:column;overflow:hidden;opacity:1;transition:opacity .32s var(--ease)}
+body[data-view="stage"] #fieldLayer{
+  left:calc(var(--margin) + 4px);bottom:var(--contentBottom);width:var(--leftW);height:var(--fieldH);z-index:6;
+  display:flex;flex-direction:column;pointer-events:auto;opacity:1;visibility:visible;transform-origin:left center;
+  transform:perspective(1800px) rotateY(var(--cardTwist)) translateZ(0);
+  transition:transform .42s var(--ease),box-shadow .34s var(--ease),background-color .27s,border-color .27s,opacity .3s,visibility .3s;
+}
+body[data-view="stage"] #imagingC,#imagingC{flex:1 1 auto;min-height:0;width:100%;height:100%;display:block;cursor:default}
+.fieldHeading{flex:none;position:relative;z-index:3;gap:3px;height:var(--hd);padding:0 calc(var(--pad)*.72) 0 var(--pad);background:linear-gradient(90deg,var(--hoverSoft),transparent);pointer-events:auto;cursor:pointer}
+.fieldHeading:after{content:"";position:absolute;left:var(--pad);right:calc(var(--pad)*.72);bottom:0;height:1px;background:var(--hair)}
+.fieldHeading h2{margin-left:28px;font-size:clamp(13px,1vw,18px);font-weight:650;letter-spacing:.01em}
+.fieldHeading h2 .ico{display:none}
+#fieldLook{height:24px;padding:0 4px;font:500 11px var(--ui);color:var(--muted);gap:2px;border-radius:0;background:none}
+#fieldLook:hover{background:var(--hover);color:var(--ink)}
+#fieldLook .ico{width:11px;height:11px}
+.fieldMode{display:none}
+.fieldCount{font:500 15px/1 var(--nums);color:var(--ink);margin-left:auto}
+.fieldHeading small{font:500 10px var(--ui);color:var(--muted);margin-left:2px}
+#fieldExpand{width:24px;height:24px;color:var(--muted);margin-left:3px}
+#fieldExpand .ico{width:14px;height:14px}
+#fieldExpand:hover{background:var(--hover);color:var(--ink)}
+.fieldLegend{flex:none;height:24px;display:flex;align-items:center;gap:14px;padding:0 calc(var(--pad)*.72) 0 var(--pad);border-top:1px solid var(--hair);font:10px/1 var(--ui);color:var(--muted);white-space:nowrap;overflow:hidden;background:var(--hoverSoft)}
+.fieldLegend span{display:inline-flex;align-items:center;gap:6px}
+.fieldLegend span:first-child{color:var(--inkSoft)}
+.fieldLegend i{display:inline-block;width:14px;height:1px;background:var(--accent);position:relative}
+.fieldLegend i:after{content:"";position:absolute;right:0;top:-2px;width:4px;height:4px;background:var(--ink)}
+.fieldLegend span:nth-child(3){display:none}
+body[data-view="monitor"].overlay-on #fieldLayer{
+  left:calc(50% - min(52vw,840px)/2);width:min(52vw,840px);top:var(--barH);bottom:auto;z-index:3;
+  height:calc(100vh - var(--barH) - var(--footerH));display:block;opacity:1;visibility:visible;
+  background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;
+  overflow:visible;pointer-events:none;transform:none;
+}
+body[data-view="monitor"].overlay-on .fieldHeading,body[data-view="monitor"].overlay-on .fieldLegend,body[data-view="monitor"].overlay-on #fieldPin{display:none!important}
+body[data-view="monitor"].overlay-on #fieldLayer:before,body[data-view="monitor"].overlay-on #fieldLayer:after{display:none}
+body[data-view="monitor"]:not(.overlay-on) #fieldLayer,body[data-view="lyrics"] #fieldLayer{display:none}
+body.field-expanded #shade{opacity:1;pointer-events:auto}
+body.field-expanded #fieldLayer{
+  position:fixed!important;left:calc(50% - min(74vw,1180px)/2)!important;top:calc(47.5vh - min(64vh,700px)/2)!important;
+  width:min(74vw,1180px)!important;height:min(64vh,700px)!important;bottom:auto!important;z-index:9!important;
+  opacity:1!important;visibility:visible!important;transform:none!important;background:var(--glassZoom)!important;
+  border:1px solid var(--hairStrong)!important;box-shadow:var(--menuShadow)!important;overflow:hidden;cursor:default;
+}
+body.field-expanded #fieldLayer:after{width:100%;height:2px;background:var(--accent)}
+#fieldPin{position:absolute;z-index:8;width:246px;padding:11px 13px 9px;background:var(--menuBg);border:1px solid var(--menuBorder);border-top:2px solid var(--brand);box-shadow:var(--menuShadow);backdrop-filter:blur(20px);pointer-events:none;color:var(--ink);left:0;top:0}
+.pinHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:7px;border-bottom:1px solid var(--hair)}
+.pinHead b{font:500 20px/1 var(--nums);letter-spacing:-.02em;color:var(--ink)}
+.pinHead i{font:500 10px/1.35 var(--ui);font-style:normal;color:var(--muted);text-align:right}
+.pinGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px 13px;padding:9px 0 7px}
+.pinGrid span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pinGrid small{font:9px var(--ui);color:var(--muted);margin:0}
+.pinGrid strong{font:500 12px var(--nums);color:var(--inkSoft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinFoot{font:9.5px/1.4 var(--ui);color:var(--muted);border-top:1px solid var(--hair);padding-top:6px}
+#fieldLayer.locked .pinFoot{color:var(--accent)}
+
+/* ── library modal: untouched 5.0 surface, only new row action + menu z ──── */
+#dialog{z-index:40}
+#libraryPanel .libAct{gap:4px}
+#libraryPanel .libAddBtn{height:29px;padding:0 9px;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--hairStrong);background:transparent;color:var(--inkSoft);font:500 11px var(--ui);border-radius:4px;transition:background .18s,color .18s,border-color .18s}
+#libraryPanel .libAddBtn:hover{background:var(--hover);color:var(--ink);border-color:var(--inkSoft)}
+#libraryPanel .libAddBtn:active{transform:scale(.95)}
+#libraryPanel .libAddBtn span{font-size:10.5px}
+
+/* ── desktop responsiveness in the 5.0 manner ─────────────────────────────── */
+@media(max-width:1300px){
+  body{--leftW:clamp(420px,43vw,580px);--railGap:clamp(22px,2.7vw,36px)}
+  nav#views{--tab:clamp(82px,7.6vw,108px)}
+  #overlayToggle span{display:none}
+  .fieldLegend{gap:12px;font-size:9.2px}
+}
+@media(max-width:1080px){
+  body{--leftW:clamp(400px,43.5vw,460px);--railGap:clamp(18px,2.4vw,28px);--fieldH:clamp(190px,28vh,238px);--cardTwist:3deg}
+  nav#views{--tab:80px}nav#views button{font-size:11.5px;gap:5px}
+}
+@media(max-width:990px){nav#views{--tab:68px;left:50%}nav#views button .ico{display:none}}
+@media(max-height:720px){
+  body{--contentTop:calc(var(--barH) + 10px);--contentBottom:calc(var(--footerH) + 12px);--fieldH:clamp(184px,27.5vh,238px)}
+  body[data-view="stage"] #dashboard article:not(.zoom) .heading,body[data-view="stage"] .fieldHeading{height:calc(var(--hd) - 4px)}
+  .fieldLegend{height:21px}
+}
+@media(prefers-reduced-motion:reduce){#sceneSweep{display:none!important}}
+
+/* 1.0.1  Keep the reading controls clear at compact desktop sizes. */
+::view-transition{pointer-events:none}
+#downloads svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#captionHint{position:fixed;z-index:5;top:50%;left:50%;translate:-50% -50%;color:var(--muted);padding:12px 16px;gap:10px;letter-spacing:.04em}
+#captionHint:hover{color:var(--ink);background:var(--hoverSoft)}
+#captionHint[hidden],body:not([data-view="lyrics"]) #captionHint{display:none!important}
+#libraryPanel[inert],#collectionPanel[inert],#collectionVeil[inert],#libraryVeil[inert]{pointer-events:none}
+body[data-view="stage"].field-expanded #lyrics{pointer-events:none;opacity:0}
+body.expanded #fieldLayer,body.field-expanded #dashboard{opacity:0!important;pointer-events:none!important}
+body.field-expanded #dashboard article{pointer-events:none!important}
+body[data-view="stage"].field-expanded #fieldLayer{transition:none}
+body[data-view="stage"] .deckPager{gap:2px}
+body[data-view="stage"] .pagerArrow{width:24px!important;height:25px!important}
+body[data-view="stage"] .pagerArrow .ico{width:11px!important;height:11px!important}
+.fieldLegend{font-size:10.5px;letter-spacing:0;gap:14px;white-space:nowrap}
+.fieldLegend span:nth-child(3){display:inline-flex}
+#dialog:has(.prefsTitle){padding:14px 16px;max-height:calc(100vh - var(--barH) - 16px);scrollbar-width:thin;overscroll-behavior:contain}
+#dialog .prefsTitle{padding:4px 1px 13px;margin-bottom:8px;border-bottom:1px solid var(--hair)}
+#dialog .prefsTitle span{font:10px var(--mono);letter-spacing:.1em;color:var(--muted)}
+#dialog .prefLine{display:grid;grid-template-columns:101px 1fr;align-items:center;min-height:39px}
+#dialog .prefLine small{padding:0 0 0 1px;color:var(--inkSoft);font:12px var(--ui)}
+#dialog .prefLine .group{padding:2px;gap:2px;border:1px solid var(--hair);background:var(--hoverSoft)}
+#dialog .prefLine button{min-width:0;flex:1;padding:3px 1px;min-height:26px;font-size:12px;white-space:nowrap}
+#dialog .prefLine button:not(.selected){background:transparent}
+#dialog .prefLine button:not(.selected):hover{background:var(--hover)}
+#dialog .prefLine:has([data-key="typeSize"]),#dialog .prefLine:has([data-key="rate"]){border-top:1px solid var(--hair);padding-top:7px;margin-top:7px}
+#dialog .keys{padding:9px 10px;font-size:12px;color:var(--muted)}
+#dialog .keys summary{cursor:pointer}
+#dialog .keys summary:hover{color:var(--ink)}
+#dialog .keys p{margin-bottom:0}
+#dialog .keys[open]{background:var(--hoverSoft)}
+@media(max-width:1120px){
+  body[data-view="stage"] .pagerArrow{width:19px!important}
+  .fieldLegend{font-size:10px;gap:10px}
+}
+@media(max-height:685px){#dialog .prefLine{min-height:35px}#dialog .prefLine button{min-height:24px}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none!important}}

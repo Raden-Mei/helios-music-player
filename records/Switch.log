@@ -1,0 +1,40 @@
+scale 0.666666666666667 screen {X=0,Y=0,Width=3840,Height=2088}
+log:BENCH home {"ms":2001,"bg":46,"tracks":0,"field":0,"frames":324,"p95gap":6}
+log:BENCH split {"ms":2000,"bg":47,"tracks":80,"field":81,"frames":325,"p95gap":6}
+log:BENCH frozen {"ms":2000,"bg":0,"tracks":0,"field":0,"frames":324,"p95gap":6}
+log:PASS freeze suspends redundant scene work
+log:PASS rapid lyrics then home honors latest request :: monitor
+log:PASS two immediate theme clicks restore original
+log:PASS settings selection matches committed theme
+log:PASS expanded field blocks background paging
+log:PASS Esc returns to previous split view
+log:PASS Esc returns to previous monitor view
+log:PASS picker removes by id
+log:PASS Escape only dismisses nested popup
+log:PASS drawer blocks workspace keyboard shortcuts
+log:PASS restore resets view, focus and FFT engine
+log:PASS masthead separation 928x600 :: 28
+log:PASS footer separation 928x600
+log:shot compact view=monitor 929x600 mode=system
+shot compact
+log:PASS masthead separation 1050x680 :: 64
+log:PASS footer separation 1050x680
+log:shot medium view=monitor 1050x681 mode=system
+shot medium
+log:PASS masthead separation 1180x725 :: 63
+log:PASS footer separation 1180x725
+log:PASS masthead separation 1280x800 :: 58
+log:PASS footer separation 1280x800
+log:shot split-sm view=stage 929x600 mode=system
+shot split-sm
+log:PASS compact split header and gap spectrum :: 402/402
+log:PASS compact split header and gap heat :: 402/402
+log:PASS compact split header and gap phase :: 402/402
+log:PASS compact split header and gap wave :: 402/402
+log:PASS compact split header and gap loudness :: 402/402
+log:PASS compact split header and gap bands :: 402/402
+log:PASS library icon visible
+log:PASS Escape closes library picker before library
+log:PASS overlapping theme and navigation settle
+log:SUMMARY PASS=28 FAIL=0
+log:PASS animated close acknowledged

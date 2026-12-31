@@ -1,0 +1,19 @@
+scale 0.666666666666667 screen {X=0,Y=0,Width=3840,Height=2088}
+log:loaded library QA
+log:PASS library footer trigger 搜索本机曲库  Ctrl K
+log:library scanned true count=3 status=3 项音频　·　1 项带外置歌词
+log:library items [{"id":"tA66D4D6090487518D6A42871FFE0ABFA","kind":"audio","title":"星尘间奏","sub":"WAV/48 kHz/16-bit/0:06/专辑/12月30日 11:47","badges":[]},{"id":"t16754C7B106AD9997B56DD4EE0BCD116","kind":"audio","title":"夜航练习曲","sub":"WAV/48 kHz/16-bit/0:08/12月30日 11:47","badges":[]},{"id":"t86C7B6BAB7583E627F281E326B7CEC4F","kind":"lyrics","title":"晨光练习曲","sub":"WAV/48 kHz/16-bit/0:08/12月30日 11:47","badges":["外置歌词 · LRC"]}]
+log:PASS library scan recognised 3 items
+log:shot library vp=1440x900 mode=preview
+shot library
+log:PASS library search filter 1 of 3
+log:PASS playable download with sidecar lyrics {"loaded":true,"queue":1,"current":0,"duration":8,"time":0.672,"paused":false,"lyricName":"晨光练习曲.lrc","lines":4,"first":"第一束光落在窗前\nFirst light across the room","track":"晨光练习曲"}
+log:PASS bilingual layout {"base":47.5,"ratios":[{"active":false,"main":0.86,"trans":0.48,"opacity":0.76,"text":"第一束光落在窗前"},{"active":true,"main":0.6,"trans":0.48,"opacity":0.9,"text":"把清晨调成温柔的频率 让"},{"active":false,"main":0.86,"trans":0.48,"opacity":0.76,"text":"听见微风穿过左肩"}],"collisions":0}
+log:shot library-bilingual vp=1440x900 mode=file
+shot library-bilingual
+log:PASS playable download with embedded lyrics {"loaded":true,"queue":2,"current":1,"duration":8,"time":0.690667,"paused":false,"source":"内嵌 · WAV · ID3 USLT","format":"WAV · ID3 USLT","lines":3,"first":"夜色落在鼓点之外"}
+log:shot library-playing vp=1440x900 mode=file
+shot library-playing
+log:PASS library closes with Escape
+log:library QA completed
+log:PASS animated close acknowledged

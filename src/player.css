@@ -1,0 +1,69 @@
+/* Player details follow the active theme, including the high contrast gray palette. */
+#downloads.icon{width:auto;gap:5px;padding:0 7px;font:500 12px var(--ui);white-space:nowrap}
+#cover{cursor:pointer;transition:transform .2s}
+#cover:hover{transform:scale(1.045)}
+#cover:active{transform:scale(.97)}
+#sleeve{margin:auto;width:min(70vh,76vw,560px);padding:14px;color:var(--ink);background:var(--menuBg);border:1px solid var(--hairStrong);box-shadow:var(--menuShadow);backdrop-filter:blur(30px);cursor:zoom-out}
+#sleeve::backdrop{background:rgba(12,14,17,.44);backdrop-filter:blur(13px)}
+#sleeveArt{aspect-ratio:1;display:grid;place-items:center;background:var(--hoverSoft)}
+#sleeve img{width:100%;height:100%;object-fit:contain;min-height:0;min-width:0}
+#sleeve button{position:absolute;right:12px;bottom:18px}
+.sleeveText{padding:15px 48px 2px 3px;font:16px/1.5 var(--ui)}
+.sleeveText p,.sleeveText strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sleeveText p{color:var(--muted);font-size:12px;margin:3px 0}
+#libraryPanel{width:min(890px,94vw)}
+#libraryPanel .libFilter{gap:8px}
+#libraryPanel #libCount{order:0;margin:0 auto 0 4px}
+#libraryPanel .libFilter .libBtn{height:29px;padding:0 12px}
+#libBatchBar{display:flex;align-items:center;gap:3px;flex-wrap:wrap;padding:5px 12px;margin:0 14px 6px;background:var(--hoverSoft);border-block:1px solid var(--hair);font:12px var(--ui)}
+#libBatchBar[hidden],.colTools.multi>:not([id^=remove]),#libraryPanel.selecting :is(.libAct,#libPlayAll),.ctActions[hidden]{display:none!important}
+#libBatchBar button,#libraryPanel .libMore{padding:0 9px;height:30px;font:500 12px var(--ui);color:var(--ink);background:none;transition:background .18s,transform .18s}
+#libBatchBar button:hover,#libraryPanel .libMore:hover{background:var(--hover)}
+#libBatchBar button:active,#libraryPanel .libMore:active{transform:scale(.94)}
+#libBatchBar button:disabled,#libPlayAll:disabled{opacity:.4;cursor:default}
+#libBatchBar #libPlayMarked,#libBatch[aria-pressed=true]{color:var(--accent)}
+#libTotal{font-variant-numeric:tabular-nums;color:var(--muted);margin-right:auto}
+#libraryPanel.selecting .libNum{display:flex;width:26px;justify-content:center}
+.libNum input{accent-color:var(--ink);width:15px;height:15px;cursor:pointer}
+#libraryPanel.selecting .libItem:not(.protected),#collectionPanel .ctRow{cursor:pointer}
+#libraryPanel .libItem.picked,#collectionPanel .ctRow.picked{background:var(--hover);box-shadow:inset 2px 0 var(--accent)}
+#libraryPanel .libThumb{flex:none;position:relative;width:38px;height:38px;background:var(--hoverSoft);border:1px solid var(--hair);display:grid;place-items:center}
+.libThumb{font:600 18px var(--ui);color:var(--muted)}
+.libThumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#queueView .colHint{display:none}
+#collectionPanel .colTools{flex-wrap:wrap}
+#collectionPanel .colTools [id^=removeStart]{margin-left:auto}
+@media(max-width:1200px){#downloads.icon span{display:none}#downloads.icon{padding:0 4px}}
+@media(max-width:800px),(max-height:640px){
+  #libraryPanel .libThumb{width:32px;height:32px}
+  #libraryPanel :is(.libHead p,.libFoot,.libAddBtn span){display:none}
+  #libraryPanel .libTools{gap:4px}
+  #libraryPanel .libTools .libBtn{padding:0 7px}
+  #libBatchBar button{padding:0 5px}
+  #libraryPanel .libItem{gap:7px}
+}
+@media(prefers-reduced-motion:reduce){#cover,#libBatchBar button,#libraryPanel .libMore{transition:none}}
+
+header .brand{display:flex;gap:9px;align-items:center;color:var(--ink)}
+ .heliosWord{font:650 clamp(24px,3.3vh,34px)/1 'Segoe UI Variable Display','Segoe UI',Arial,sans-serif;letter-spacing:-.055em}
+#standby{position:fixed;left:50%;top:49%;translate:-50% -50%;z-index:5;text-align:center;color:var(--ink);font-family:var(--ui);max-width:34vw}
+#standby[hidden],body.expanded #standby,body.field-expanded #standby,body[data-view=stage] #standby,body.overlay-on[data-view=monitor] #standby{display:none}
+ #standby h2{font:600 clamp(23px,3.8vh,42px)/1.32 var(--ui);letter-spacing:.02em;margin:0}
+#standby p{font:400 clamp(11px,1.45vh,15px)/1.7 var(--ui);color:var(--muted);margin:9px 0 2.6vh}
+.idleActions{display:flex;align-items:center;gap:7px;justify-content:center}
+.idleActions button{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--hairStrong);color:var(--ink);background:var(--hoverSoft);height:36px;padding:0 15px;font:500 12px var(--ui);transition:background .18s,transform .18s;white-space:nowrap}
+.idleActions #browseHelios{background:var(--ink);color:var(--menuBg)}
+.idleActions button:hover{transform:translateY(-2px);box-shadow:0 4px 16px var(--hover)}
+.idleActions button:active{transform:scale(.96)}
+.idleActions kbd{font:10px var(--mono);opacity:.75}
+@keyframes solarRise{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:no-preference){
+  .heliosWord,#standby{animation:solarRise .5s cubic-bezier(.16,.82,.22,1)}
+}
+@media(max-width:1050px){.idleActions kbd{display:none}.idleActions button{padding:0 10px}}
+
+#queueList.windowed{overflow-anchor:none}
+#queueList.windowed .ctRow{flex:0 0 62px;min-height:0;box-sizing:border-box}
+#sleeveArt img{max-height:min(70vh,76vw,560px)}
+
+#libraryPanel:not(.selecting) .selectHelp,#libraryPanel.selecting .libFoot span:not(.selectHelp){display:none}

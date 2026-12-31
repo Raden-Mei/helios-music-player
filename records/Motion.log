@@ -1,0 +1,40 @@
+scale 0.666666666666667 screen {X=0,Y=0,Width=3840,Height=2088}
+log:PASS monitor to lyrics 90ms no blur or snapshots
+log:frame monitor-lyrics 89ms snapshots 0 dashboard block visible 1 none none / spectrum flex visible 0.10304 none blur(18px) saturate(0) / fieldLayer none visible 1 none none / lyrics block visible 1 none none
+log:PASS monitor to lyrics 230ms no blur or snapshots
+log:frame monitor-lyrics 231ms snapshots 0 dashboard none hidden 0 none none / spectrum flex hidden 1 none blur(18px) saturate(0) / fieldLayer none visible 1 none none / lyrics block visible 1 none none
+shot live-lyrics-90
+log:PASS monitor to lyrics 415ms no blur or snapshots
+log:frame monitor-lyrics 416ms snapshots 0 dashboard none hidden 0 none none / spectrum flex hidden 1 none blur(18px) saturate(0) / fieldLayer none visible 1 none none / lyrics block visible 1 none none
+shot live-lyrics-230
+shot live-lyrics-415
+log:PASS monitor to lyrics 780ms no blur or snapshots
+log:frame monitor-lyrics 781ms snapshots 0 dashboard none hidden 0 none none / spectrum flex hidden 1 none blur(18px) saturate(0) / fieldLayer none visible 1 none none / lyrics block visible 1 none none
+log:PASS field fully removed lyrics
+log:PASS dashboard removed from layout
+shot live-lyrics-780
+log:PASS stage to monitor 90ms no blur or snapshots
+log:frame stage-monitor 90ms snapshots 0 dashboard block visible 0.156711 none none / spectrum flex visible 1 none blur(18px) saturate(0) / fieldLayer flex visible 0.156711 none blur(18px) saturate(0) / lyrics block visible 1 none none
+log:PASS stage to monitor 230ms no blur or snapshots
+log:frame stage-monitor 229ms snapshots 0 dashboard block visible 1 none none / spectrum flex visible 0.857136 none blur(18px) saturate(0) / fieldLayer none visible 1 none none / lyrics block visible 1 none none
+shot live-monitor-90
+log:PASS stage to monitor 415ms no blur or snapshots
+log:frame stage-monitor 416ms snapshots 0 dashboard block visible 1 none none / spectrum flex visible 1 none blur(18px) saturate(0) / fieldLayer none visible 1 none none / lyrics block visible 1 none none
+shot live-monitor-230
+log:PASS stage to monitor 780ms no blur or snapshots
+log:frame stage-monitor 780ms snapshots 0 dashboard block visible 1 none none / spectrum flex visible 1 none blur(18px) saturate(0) / fieldLayer none visible 1 none none / lyrics block visible 1 none none
+log:PASS field fully removed monitor
+shot live-monitor-415
+shot live-monitor-780
+log:PASS interruptions false monitor
+log:PASS interruptions false lyrics
+log:PASS interruptions false stage
+log:PASS interruptions true monitor
+log:PASS interruptions true lyrics
+log:PASS interruptions true stage
+log:PASS immediate Escape preserves reader origin
+log:PASS resize commits latest target
+log:PASS overlay restores transparent background
+log:PASS reduced motion
+log:SUMMARY {"pass":21,"fail":0}
+log:PASS animated close acknowledged
